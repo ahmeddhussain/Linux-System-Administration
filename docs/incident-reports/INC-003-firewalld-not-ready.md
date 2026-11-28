@@ -4,7 +4,7 @@
 |---|---|
 | Date | 2026-11-01 |
 | Severity | Low: rebuild stopped on one host; no impact on running services |
-| Status | Resolved (fix in the base role, commit 4729555) |
+| Status | Resolved (fix in the base role, commit d51ab3b) |
 | Systems | gw01 (rebuilt for Vault Step 3), control01 (Ansible controller) |
 
 ## Summary

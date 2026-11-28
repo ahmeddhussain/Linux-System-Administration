@@ -28,7 +28,7 @@ not, so nothing could be configured.
 | `lab.sh up` | apply creates network, endpoint, five hosts; control01 fails with `InvalidIPAddress.InUse` |
 | Investigation | network interface holding 10.0.1.10 is of type `ec2_instance_connect_endpoint` |
 | Recovery | `lab.sh down` (backup skipped: no control01, util01 empty); teardown confirmed |
-| Fix | D-062 in code (commit ee67c0d), Terraform tests pass |
+| Fix | D-062 in code (commit 6f6b51c), Terraform tests pass |
 | Verify | rebuild from nothing: reservations accepted, 134/134 |
 
 ## Investigation

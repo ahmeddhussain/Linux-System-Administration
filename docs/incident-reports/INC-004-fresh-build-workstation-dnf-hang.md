@@ -4,7 +4,7 @@
 |---|---|
 | Date | 2026-11-02 |
 | Severity | Medium: `lab.sh up` could not complete on a fresh lab; nothing lost |
-| Status | Resolved in code (commit fad725b); first fresh build after the fix: see CLAUDE.md section 10 |
+| Status | Resolved in code (commit 359273a); first fresh build after the fix: see CLAUDE.md section 10 |
 | Systems | ws-dev01, ws-ops01, util01 (Squid), control01 (controller) |
 
 ## Summary
@@ -58,5 +58,5 @@ yet at that point), then patch all other hosts and continue as before.
 ## Actions
 | Action | Status |
 |---|---|
-| Reorder site.yml so Squid exists before workstations need packages | Done (fad725b) |
+| Reorder site.yml so Squid exists before workstations need packages | Done (359273a) |
 | Prove a complete fresh build (`lab.sh up` from nothing) | In progress |

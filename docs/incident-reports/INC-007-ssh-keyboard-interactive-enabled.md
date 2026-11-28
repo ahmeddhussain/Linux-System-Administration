@@ -4,7 +4,7 @@
 |---|---|
 | Date | 2026-11-03 |
 | Severity | High: password logins possible for IPA's `admin` (full sudo) on every host; no evidence of use |
-| Status | Resolved (commit 75f0dc9; test added) |
+| Status | Resolved (commit 9a559cb; test added) |
 | Systems | All six hosts (sshd) |
 
 ## Summary
