@@ -4,7 +4,7 @@
 |---|---|
 | Date | 2026-11-02 |
 | Severity | Medium: `lab.sh up` could not complete on a fresh lab; nothing lost |
-| Status | Resolved in code (commit 359273a); first fresh build after the fix: see CLAUDE.md section 10 |
+| Status | Resolved in code (commit 359273a) |
 | Systems | ws-dev01, ws-ops01, util01 (Squid), control01 (controller) |
 
 ## Summary

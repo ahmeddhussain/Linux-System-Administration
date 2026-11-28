@@ -59,5 +59,5 @@ of what the server actually offers.
 | Explicit `KbdInteractiveAuthentication no`, `GSSAPIAuthentication no`, plus the CIS Level 1 SSH settings | Done |
 | Test: every server offers `publickey` and nothing else | Done |
 | Test: effective `sshd -T` values include kbdinteractive and gssapi `no` | Done |
-| Lesson in PROJECT_HANDOFF.md section 7 | Done |
+| Lesson in the README's troubleshooting section | Done |
 | Follow-up: should IPA's `admin` log into hosts at all? | Closed: Ahmed keeps access to all hosts, keys only (D-069) |

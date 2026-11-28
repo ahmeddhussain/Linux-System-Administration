@@ -24,8 +24,10 @@ secrets.yml
 .idea/
 .DS_Store
 
-
+# Claude Code working files (kept locally, not published)
 .claude/
+CLAUDE.md
+PROJECT_HANDOFF.md
 
 # Lock files created by running module tests locally
 terraform/modules/*/.terraform.lock.hcl

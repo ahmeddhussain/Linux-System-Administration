@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="440" viewBox="0 0 1200 440" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="How an employee logs into a workstation">
+<defs>
+ <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker>
+ <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+</defs>
+<rect width="1200" height="440" rx="16" fill="#0f172a"/>
+<text x="40" y="48" fill="#f8fafc" font-size="24" font-weight="700">How sara (ops) logs into ws-ops01: the network checks the device, FreeIPA checks the person</text>
+
+<!-- layer labels -->
+<line x1="40" y1="96" x2="860" y2="96" stroke="#34d399" stroke-width="2"/>
+<text x="40" y="86" fill="#34d399" font-size="14" font-weight="600">Network layer: which device, which host and port</text>
+<line x1="910" y1="96" x2="1150" y2="96" stroke="#60a5fa" stroke-width="2"/>
+<text x="910" y="86" fill="#60a5fa" font-size="14" font-weight="600">Host layer: which person, what rights</text>
+
+<!-- 1 laptop -->
+<rect x="40" y="120" width="240" height="120" rx="10" fill="#1e293b" stroke="#475569"/>
+<text x="56" y="150" fill="#f8fafc" font-size="18" font-weight="700">1  sara's laptop</text>
+<text x="56" y="180" fill="#cbd5e1" font-size="13.5" font-family="Menlo, Consolas, monospace">ssh sara@10.0.2.11</text>
+<text x="56" y="202" fill="#cbd5e1" font-size="13.5">route 10.0.0.0/16 → tunnel</text>
+<text x="56" y="222" fill="#cbd5e1" font-size="13.5">wstunnel → gw01:443</text>
+
+<!-- 2 gw01 -->
+<rect x="330" y="120" width="240" height="120" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+<text x="346" y="150" fill="#f8fafc" font-size="18" font-weight="700">2  gw01</text>
+<text x="346" y="180" fill="#a7f3d0" font-size="13.5">WireGuard: known key,</text>
+<text x="346" y="200" fill="#a7f3d0" font-size="13.5">source = its own 10.8.2.x</text>
+<text x="346" y="222" fill="#a7f3d0" font-size="13.5">firewalld vpn-ops: ws-ops01:22</text>
+
+<!-- 3 AWS -->
+<rect x="620" y="120" width="240" height="120" rx="10" fill="#1e293b" stroke="#475569"/>
+<text x="636" y="150" fill="#f8fafc" font-size="18" font-weight="700">3  AWS security group</text>
+<text x="636" y="180" fill="#cbd5e1" font-size="13.5">workstation-ops accepts</text>
+<text x="636" y="200" fill="#cbd5e1" font-size="13.5">SSH from 10.8.2.0/24</text>
+<text x="636" y="222" fill="#cbd5e1" font-size="13.5">(and admin) only</text>
+
+<!-- 4 ws-ops01 -->
+<rect x="910" y="120" width="240" height="120" rx="10" fill="#172554" stroke="#60a5fa" stroke-width="2"/>
+<text x="926" y="150" fill="#f8fafc" font-size="18" font-weight="700">4  ws-ops01</text>
+<text x="926" y="180" fill="#bfdbfe" font-size="13.5">sshd asks SSSD for</text>
+<text x="926" y="200" fill="#bfdbfe" font-size="13.5">sara's key, HBAC, sudo</text>
+<text x="926" y="222" fill="#bfdbfe" font-size="13.5">(cached if idm01 is down)</text>
+
+<!-- arrows -->
+<g fill="none" stroke-width="2">
+ <path d="M280 180H328" stroke="#34d399" marker-end="url(#g)"/>
+ <path d="M570 180H618" stroke="#34d399" marker-end="url(#g)"/>
+ <path d="M860 180H908" stroke="#34d399" marker-end="url(#g)"/>
+ <path d="M970 240V276H820V318" stroke="#60a5fa" marker-end="url(#b)"/>
+ <path d="M1090 240V318" stroke="#60a5fa" marker-end="url(#b)"/>
+</g>
+
+<!-- 5 idm01 -->
+<rect x="700" y="320" width="240" height="96" rx="10" fill="#1e293b" stroke="#475569"/>
+<text x="716" y="348" fill="#f8fafc" font-size="17" font-weight="700">5  idm01 · FreeIPA</text>
+<text x="716" y="374" fill="#cbd5e1" font-size="13.5">who is sara? may ops log in</text>
+<text x="716" y="394" fill="#cbd5e1" font-size="13.5">here? what may she sudo?</text>
+
+<!-- 6 util01 -->
+<rect x="960" y="320" width="190" height="96" rx="10" fill="#1e293b" stroke="#475569"/>
+<text x="976" y="348" fill="#f8fafc" font-size="17" font-weight="700">6  util01 · NFS</text>
+<text x="976" y="374" fill="#cbd5e1" font-size="13.5">autofs mounts</text>
+<text x="976" y="394" fill="#cbd5e1" font-size="13.5" font-family="Menlo, Consolas, monospace">/users/sara</text>
+
+<!-- note -->
+<text x="40" y="300" fill="#94a3b8" font-size="14">Replies return through the AWS route 10.8.0.0/16 → gw01.</text>
+<text x="40" y="324" fill="#94a3b8" font-size="14">No NAT: ws-ops01 logs sara's real VPN address.</text>
+<text x="40" y="360" fill="#94a3b8" font-size="14">A dev laptop is rejected at step 2 (and at step 3).</text>
+<text x="40" y="384" fill="#94a3b8" font-size="14">A valid key from the wrong team is refused at step 5 (HBAC).</text>
+</svg>

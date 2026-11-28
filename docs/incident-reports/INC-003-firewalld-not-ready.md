@@ -49,4 +49,4 @@ rebuilds passed by timing.
 | Action | Status |
 |---|---|
 | base role: wait for `firewall-cmd --state` (15 x 2 s) before the first firewalld task | Done |
-| Rerun resume on the rebuilt gw01 | See CLAUDE.md section 10 |
+| Rerun resume on the rebuilt gw01 | Done: later runs passed (`lab.sh verify` 160/160, 2026-11-03) |
